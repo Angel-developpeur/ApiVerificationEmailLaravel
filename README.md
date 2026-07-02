@@ -4,7 +4,7 @@ API REST para la verificación de correos electrónicos mediante un código de u
 
 ---
 
-## 🚀 Requisitos Previos
+## Requisitos Previos
 
 Asegúrate de tener instalados los siguientes componentes en tu sistema:
 - [Docker](https://www.docker.com/) (motor de contenedores)
@@ -12,7 +12,7 @@ Asegúrate de tener instalados los siguientes componentes en tu sistema:
 
 ---
 
-## 🛠️ Instalación y Arranque Rápido
+## Instalación y Arranque Rápido
 
 ### Opción A: Usando el script local `./task` (Recomendado)
 
@@ -42,7 +42,7 @@ docker-compose up -d --build
 
 ---
 
-## 📧 Configuración del Envío de Correos (Gmail)
+## Configuración del Envío de Correos (Gmail)
 
 Por defecto, la API escribe todos los correos simulados en el archivo de registros local `storage/logs/laravel.log` (`MAIL_MAILER=log`). 
 
@@ -78,7 +78,7 @@ Si deseas configurar el envío de correos electrónicos reales mediante **Gmail*
 
 ---
 
-## 📬 Endpoints de la API
+##  Endpoints de la API
 
 La aplicación expone dos endpoints bajo el prefijo `/api/verification`:
 
@@ -130,7 +130,7 @@ Valida si el código introducido coincide con el correo, no ha sido verificado a
 
 ---
 
-## ⏱️ Programador de Tareas (Cronjob)
+##  Programador de Tareas (Cronjob)
 
 De acuerdo con los requisitos, se implementó un programador que ejecuta la limpieza de la tabla de verificación cada 30 minutos:
 - Elimina los registros que **ya han sido validados** (`is_verified = true`).
@@ -150,7 +150,7 @@ docker-compose exec app php artisan email:clean-verifications
 
 ---
 
-## 🧪 Pruebas Automatizadas
+## Pruebas Automatizadas
 
 El proyecto incluye un set completo de pruebas que validan el comportamiento de solicitud, envío, validación, expiración y limpieza del sistema.
 
@@ -166,7 +166,7 @@ docker-compose exec app php artisan test
 
 ---
 
-## 📁 Comandos Adicionales Útiles
+##  Comandos Adicionales Útiles
 
 | Tarea / Acción | Comando con `./task` | Comando con `docker-compose` |
 | :--- | :--- | :--- |

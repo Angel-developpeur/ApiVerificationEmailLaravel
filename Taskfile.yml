@@ -1,0 +1,43 @@
+version: '3'
+
+tasks:
+  up:
+    desc: Construye e inicia los contenedores de Docker en segundo plano
+    cmds:
+      - docker-compose up -d --build
+      - echo "Aplicación lista en http://localhost:8000"
+
+  down:
+    desc: Detiene y elimina los contenedores de Docker
+    cmds:
+      - docker-compose down
+
+  restart:
+    desc: Reinicia los contenedores de Docker
+    cmds:
+      - docker-compose restart
+
+  logs:
+    desc: Muestra los logs en tiempo real de los contenedores
+    cmds:
+      - docker-compose logs -f
+
+  test:
+    desc: Ejecuta los tests automatizados (PHPUnit) dentro del contenedor de la aplicación
+    cmds:
+      - docker-compose exec app php artisan test
+
+  migrate:
+    desc: Ejecuta las migraciones de la base de datos dentro del contenedor
+    cmds:
+      - docker-compose exec app php artisan migrate
+
+  clean-db:
+    desc: Ejecuta manualmente el comando de limpieza de códigos de verificación
+    cmds:
+      - docker-compose exec app php artisan email:clean-verifications
+
+  shell:
+    desc: Abre una terminal interactiva (bash) en el contenedor de la aplicación
+    cmds:
+      - docker-compose exec app bash
